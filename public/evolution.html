@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Evolution Dashboard</title>
+</head>
+<body class="bg-gray-900 text-white p-10">
+    <h1 class="text-4xl font-bold mb-6">Species Growth Dashboard</h1>
+    <div id="stores" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <script>
+        fetch('/api/stores').then(r => r.json()).then(data => {
+            const container = document.getElementById('stores');
+            data.forEach(s => {
+                container.innerHTML += `
+                    <div class="p-4 bg-gray-800 rounded shadow-lg border border-gray-700">
+                        <h2 class="font-bold text-xl mb-2">${s.slug}</h2>
+                        <p class="mb-2">Status: <span class="capitalize ${s.status === 'live' ? 'text-green-400' : 'text-yellow-400'}">${s.status}</span></p>
+                        ${s.vercel_url ? `<a href="${s.vercel_url}" target="_blank" class="text-blue-400 hover:underline">View Store</a>` : '<span class="text-gray-500">Deploying...</span>'}
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>
